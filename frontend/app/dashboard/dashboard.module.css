@@ -1,0 +1,250 @@
+.overview {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 320px;
+  gap: 24px;
+  align-items: start;
+}
+
+.rail {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  position: sticky;
+  top: 88px;
+}
+
+.tile {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  background: var(--teal-50);
+  color: var(--teal-600);
+  flex-shrink: 0;
+}
+
+.progress {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.ring {
+  --p: 0;
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: conic-gradient(var(--teal) calc(var(--p) * 360deg), var(--muted) 0);
+  position: relative;
+}
+
+.ring::before {
+  content: "";
+  position: absolute;
+  inset: 6px;
+  border-radius: 50%;
+  background: var(--card);
+}
+
+.ring span {
+  position: relative;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 14px;
+}
+
+.steps {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 10px;
+}
+
+.step {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  transition: border-color 0.2s, background 0.2s;
+}
+
+.step > svg:first-child {
+  color: var(--muted-fg);
+  flex-shrink: 0;
+}
+
+.step:hover {
+  border-color: var(--teal);
+  background: var(--card);
+}
+
+.stepDone > svg:first-child {
+  color: var(--teal);
+}
+
+.stepArrow {
+  margin-left: auto;
+  color: var(--muted-fg);
+  flex-shrink: 0;
+}
+
+/* list cards (lands, homes) */
+.listCard {
+  display: grid;
+  grid-template-columns: 300px 1fr;
+  overflow: hidden;
+}
+
+.listMedia {
+  position: relative;
+  min-height: 220px;
+  background: var(--muted);
+}
+
+.listMedia > svg {
+  height: 100% !important;
+  position: absolute;
+  inset: 0;
+}
+
+.mediaTop {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  right: 12px;
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.mediaBottom {
+  position: absolute;
+  bottom: 12px;
+  left: 12px;
+  display: flex;
+  gap: 8px;
+}
+
+.pill {
+  padding: 4px 10px;
+  border-radius: 99px;
+  background: rgba(255, 255, 255, 0.92);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.listBody {
+  padding: 20px 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.bigPrice {
+  font-family: var(--font-display);
+  font-size: 26px;
+  font-weight: 700;
+  color: var(--navy);
+}
+
+.filters {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  align-items: center;
+  margin-bottom: 18px;
+}
+
+.search {
+  position: relative;
+  flex: 1;
+  min-width: 220px;
+}
+
+.search svg {
+  position: absolute;
+  left: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--muted-fg);
+}
+
+.search input {
+  padding-left: 38px;
+  background: var(--card);
+}
+
+.filters :global(.select) {
+  width: auto;
+  min-width: 150px;
+  background-color: var(--card);
+}
+
+.locStrip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 14px 18px;
+  border-radius: var(--radius);
+  background: linear-gradient(90deg, var(--teal-50), #eef3f8);
+  border: 1px solid var(--teal-100);
+  margin-bottom: 18px;
+}
+
+.gridCard {
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.gridCardBody {
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex: 1;
+}
+
+.thumbs {
+  display: flex;
+  gap: 8px;
+}
+
+.thumbs > * {
+  width: 64px;
+  height: 52px;
+  border-radius: 10px;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+@media (max-width: 1100px) {
+  .overview {
+    grid-template-columns: 1fr;
+  }
+  .rail {
+    position: static;
+  }
+}
+
+@media (max-width: 760px) {
+  .listCard {
+    grid-template-columns: 1fr;
+  }
+  .listMedia {
+    min-height: 190px;
+  }
+}
+
+.listMedia > button {
+  position: absolute;
+  inset: 0;
+  height: 100% !important;
+}

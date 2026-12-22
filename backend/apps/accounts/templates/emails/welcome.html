@@ -1,0 +1,21 @@
+{% extends "emails/base.html" %}
+{% block content %}
+<h1 style="margin:0 0 12px;font-size:24px;color:#16202e;">Welcome to Nivaas{% if name %}, {{ name }}{% endif %}!</h1>
+{% if partner %}
+<p style="margin:0 0 16px;">Your <strong>{{ account_label }}</strong> account is ready. Customers across Hyderabad use Nivaas to plan and build their homes. Here's how to get found:</p>
+<ul style="margin:0 0 20px;padding-left:20px;">
+  <li style="margin-bottom:6px;">Complete your profile and add your logo and photos</li>
+  <li style="margin-bottom:6px;">Add what you offer: products, lands, listings or past work</li>
+  <li style="margin-bottom:6px;">Reply quickly to enquiries to win more work</li>
+</ul>
+{% else %}
+<p style="margin:0 0 16px;">We're glad you're here. Nivaas brings everything for your home into one place, all filtered to the Hyderabad locality you choose:</p>
+<ul style="margin:0 0 20px;padding-left:20px;">
+  <li style="margin-bottom:6px;">Land listings and a budget built on today's local material prices</li>
+  <li style="margin-bottom:6px;">Developers, interior designers, paint shops and workers near you</li>
+  <li style="margin-bottom:6px;">Ready homes you can walk through room by room, with wishlist and compare</li>
+</ul>
+{% endif %}
+<p style="margin:0 0 22px;"><a href="{{ frontend_url }}{{ home_path }}" style="display:inline-block;background:#22a087;color:#ffffff;padding:13px 26px;border-radius:12px;text-decoration:none;font-weight:600;">{% if partner %}Open your dashboard{% else %}Start exploring{% endif %}</a></p>
+<p style="margin:0;font-size:13px;color:#8a90a0;">Questions? Just reply to this email.</p>
+{% endblock %}

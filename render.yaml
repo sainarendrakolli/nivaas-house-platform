@@ -1,0 +1,59 @@
+# Render Blueprint for the backend API (frontend goes on Vercel). See DEPLOY.md.
+services:
+  - type: web
+    name: nivaas-api
+    runtime: docker
+    rootDir: backend
+    plan: free
+    healthCheckPath: /api/v1/health/
+    envVars:
+      - key: DEBUG
+        value: "False"
+      - key: SECRET_KEY
+        generateValue: true
+      - key: DATABASE_URL
+        sync: false          # Neon connection string, with postgis:// instead of postgresql://
+      - key: ALLOWED_HOSTS
+        value: ".onrender.com"
+      - key: FRONTEND_URL
+        sync: false          # https://your-app.vercel.app
+      - key: CORS_ALLOWED_ORIGINS
+        sync: false          # https://your-app.vercel.app
+      - key: CORS_ALLOWED_ORIGIN_REGEXES
+        value: '^https://.*\.vercel\.app$'
+      - key: CSRF_TRUSTED_ORIGINS
+        value: "https://*.onrender.com"
+      - key: CELERY_TASK_ALWAYS_EAGER
+        value: "True"        # no separate worker on the free plan: emails send inside the request
+      - key: PROVIDER_AUTO_PUBLISH
+        value: "True"
+      - key: SUPPORT_EMAIL
+        sync: false
+      - key: LLM_PROVIDER
+        value: gemini
+      - key: LLM_API_KEY
+        sync: false
+      - key: USE_S3
+        value: "True"
+      - key: AWS_ACCESS_KEY_ID
+        sync: false
+      - key: AWS_SECRET_ACCESS_KEY
+        sync: false
+      - key: AWS_STORAGE_BUCKET_NAME
+        sync: false
+      - key: AWS_S3_ENDPOINT_URL
+        sync: false
+      - key: AWS_S3_CUSTOM_DOMAIN
+        sync: false
+      - key: EMAIL_HOST
+        value: smtp.gmail.com
+      - key: EMAIL_PORT
+        value: "587"
+      - key: EMAIL_USE_TLS
+        value: "True"
+      - key: EMAIL_HOST_USER
+        sync: false
+      - key: EMAIL_HOST_PASSWORD
+        sync: false
+      - key: DEFAULT_FROM_EMAIL
+        sync: false

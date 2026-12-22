@@ -1,0 +1,107 @@
+.wrap {
+  position: relative;
+  width: 100%;
+  max-width: 560px;
+}
+
+.box {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 6px 6px 14px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  box-shadow: var(--shadow);
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.box:focus-within {
+  border-color: var(--teal);
+  box-shadow: 0 0 0 4px rgba(34, 160, 135, 0.12);
+}
+
+.pin {
+  color: var(--teal);
+  flex-shrink: 0;
+}
+
+.input {
+  flex: 1;
+  min-width: 0;
+  height: 40px;
+  background: none;
+  border: none;
+  outline: none;
+}
+
+.input::placeholder {
+  color: var(--muted-fg);
+}
+
+.compact {
+  max-width: 300px;
+}
+
+.compact .box {
+  padding: 3px 3px 3px 12px;
+  box-shadow: none;
+  border-radius: 12px;
+}
+
+.compact .input {
+  height: 34px;
+  font-size: 14px;
+}
+
+.compact :global(.icon-btn) {
+  width: 32px;
+  height: 32px;
+  border: none;
+}
+
+.list {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  right: 0;
+  list-style: none;
+  padding: 6px;
+  z-index: 40;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  box-shadow: var(--shadow-lg);
+  min-width: 240px;
+}
+
+.item {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 9px 10px;
+  border: none;
+  background: none;
+  border-radius: 9px;
+  cursor: pointer;
+  text-align: left;
+}
+
+.item span:first-child {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.item svg {
+  color: var(--muted-fg);
+}
+
+.item:hover {
+  background: var(--teal-50);
+}
+
+.msg {
+  margin-top: 8px;
+}

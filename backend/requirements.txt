@@ -1,0 +1,12 @@
+Django==5.2.*
+djangorestframework==3.16.*
+djangorestframework-simplejwt==5.5.*
+django-cors-headers==4.7.*
+django-environ==0.12.*
+psycopg[binary]==3.2.*
+celery[redis]==5.5.*
+gunicorn==23.*
+Pillow==11.*
+requests==2.32.*
+whitenoise==6.*
+django-storages[s3]==1.14.*

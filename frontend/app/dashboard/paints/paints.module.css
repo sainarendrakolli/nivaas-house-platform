@@ -1,0 +1,101 @@
+.layout {
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  gap: 22px;
+  align-items: start;
+}
+
+.shop {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  width: 100%;
+  padding: 14px;
+  text-align: left;
+  background: var(--card);
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius);
+  cursor: pointer;
+  transition: border-color 0.2s, background 0.2s;
+}
+
+.shop:hover {
+  border-color: var(--border-strong);
+}
+
+.shopOn {
+  border-color: var(--teal);
+  background: var(--teal-50);
+}
+
+.card {
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.can {
+  height: 150px;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(160deg, color-mix(in srgb, var(--c) 35%, #fff), color-mix(in srgb, var(--c) 70%, #fff));
+  transition: background 0.4s;
+}
+
+.tin {
+  position: relative;
+  width: 78px;
+  height: 92px;
+  border-radius: 8px 8px 10px 10px;
+  background: linear-gradient(90deg, #d9dde2, #f4f6f8 40%, #cfd4da);
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.12);
+  display: grid;
+  place-items: center;
+}
+
+.tin::before {
+  content: "";
+  position: absolute;
+  top: -8px;
+  left: 6px;
+  right: 6px;
+  height: 10px;
+  border-radius: 4px;
+  background: #b9c0c8;
+}
+
+.label {
+  width: 100%;
+  padding: 14px 4px;
+  background: var(--c);
+  color: #fff;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
+  font-size: 10px;
+  font-weight: 700;
+  text-align: center;
+  transition: background 0.4s;
+}
+
+.sw {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  border: 2px solid #fff;
+  box-shadow: 0 0 0 1px var(--border);
+  cursor: pointer;
+  transition: transform 0.15s;
+}
+
+.sw:hover {
+  transform: scale(1.1);
+}
+
+.swOn {
+  box-shadow: 0 0 0 2px var(--teal);
+}
+
+@media (max-width: 900px) {
+  .layout {
+    grid-template-columns: 1fr;
+  }
+}

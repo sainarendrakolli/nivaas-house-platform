@@ -1,0 +1,7 @@
+{% extends "emails/base.html" %}
+{% block content %}
+<h1 style="margin:0 0 12px;font-size:24px;color:#16202e;">Your profile needs a few changes</h1>
+<p style="margin:0 0 12px;">We couldn't verify <strong>{{ name }}</strong> yet. Here's what our team noted:</p>
+<p style="margin:0 0 20px;padding:12px 14px;border-radius:10px;background:#fff7ed;color:#7c2d12;">{{ reason }}</p>
+<p style="margin:0 0 22px;"><a href="{{ frontend_url }}/partner/profile" style="display:inline-block;background:#22a087;color:#ffffff;padding:13px 26px;border-radius:12px;text-decoration:none;font-weight:600;">Update and resubmit</a></p>
+{% endblock %}

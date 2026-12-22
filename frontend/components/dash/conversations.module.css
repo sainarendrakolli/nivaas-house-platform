@@ -1,0 +1,136 @@
+.wrap {
+  display: grid;
+  grid-template-columns: 340px 1fr;
+  height: calc(100vh - 210px);
+  min-height: 480px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--card);
+  overflow: hidden;
+}
+
+.list {
+  border-right: 1px solid var(--border);
+  overflow-y: auto;
+}
+
+.item {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  width: 100%;
+  padding: 12px;
+  border: 0;
+  border-bottom: 1px solid var(--border);
+  background: none;
+  text-align: left;
+  cursor: pointer;
+  font: inherit;
+  color: inherit;
+}
+
+.item:hover {
+  background: var(--bg);
+}
+
+.itemOn {
+  background: var(--teal-50);
+}
+
+.ellipsis {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  display: block;
+}
+
+.thread {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.head {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--border);
+}
+
+.back {
+  display: none;
+}
+
+.messages {
+  flex: 1;
+  overflow-y: auto;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  background: var(--bg);
+}
+
+.msg {
+  max-width: 78%;
+  align-self: flex-start;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 14px 14px 14px 4px;
+  padding: 8px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.msg p {
+  margin: 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.mine {
+  align-self: flex-end;
+  background: var(--teal-50);
+  border-color: var(--teal-100);
+  border-radius: 14px 14px 4px 14px;
+}
+
+.reply {
+  display: flex;
+  gap: 8px;
+  padding: 12px;
+  border-top: 1px solid var(--border);
+  align-items: flex-end;
+}
+
+.reply textarea {
+  flex: 1;
+  min-height: 44px;
+  resize: vertical;
+}
+
+@media (max-width: 900px) {
+  .wrap {
+    grid-template-columns: 1fr;
+    height: auto;
+    min-height: 0;
+  }
+  .thread {
+    display: none;
+    min-height: 70vh;
+  }
+  .hasActive .list {
+    display: none;
+  }
+  .hasActive .thread {
+    display: flex;
+  }
+  .back {
+    display: inline-grid;
+  }
+  .messages {
+    max-height: 55vh;
+  }
+}

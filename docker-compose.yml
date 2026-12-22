@@ -1,0 +1,49 @@
+services:
+  db:
+    image: postgis/postgis:16-3.4
+    environment:
+      POSTGRES_DB: house_platform
+      POSTGRES_USER: house
+      POSTGRES_PASSWORD: house
+    ports: ["5432:5432"]
+    volumes: [pgdata:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U house -d house_platform"]
+      interval: 5s
+      retries: 10
+
+  redis:
+    image: redis:7-alpine
+    ports: ["6379:6379"]
+
+  mailpit:
+    image: axllent/mailpit:latest
+    ports: ["8025:8025", "1025:1025"]
+
+  # Browse the database at http://localhost:8080 (System: PostgreSQL, Server: db, User/Password: house, Database: house_platform)
+  adminer:
+    image: adminer:4
+    ports: ["8080:8080"]
+    environment:
+      ADMINER_DEFAULT_SERVER: db
+    depends_on: [db]
+
+  backend:
+    build: ./backend
+    env_file: ./backend/.env
+    command: sh -c "python manage.py migrate && python manage.py seed_geo && python manage.py remove_sample_data && python manage.py index_knowledge && python manage.py runserver 0.0.0.0:8000"
+    ports: ["8000:8000"]
+    volumes: ["./backend:/app"]
+    depends_on:
+      db: { condition: service_healthy }
+      redis: { condition: service_started }
+
+  worker:
+    build: ./backend
+    env_file: ./backend/.env
+    command: celery -A config worker -l info --pool=solo
+    volumes: ["./backend:/app"]
+    depends_on: [backend, redis, mailpit]
+
+volumes:
+  pgdata:

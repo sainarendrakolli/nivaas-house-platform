@@ -1,0 +1,7 @@
+{% extends "emails/base.html" %}
+{% block content %}
+<h1 style="margin:0 0 12px;font-size:22px;color:#16202e;">{{ heading }}</h1>
+{% for line in lines %}<p style="margin:0 0 12px;">{{ line }}</p>{% endfor %}
+{% if quote %}<div style="margin:0 0 18px;padding:12px 16px;border-left:3px solid #22a087;background:#f4faf8;border-radius:8px;color:#384152;white-space:pre-line;">{{ quote }}</div>{% endif %}
+{% if link %}<p style="margin:0 0 8px;"><a href="{{ frontend_url }}{{ link }}" style="display:inline-block;background:#22a087;color:#ffffff;padding:12px 24px;border-radius:12px;text-decoration:none;font-weight:600;">{{ button|default:"Open Nivaas" }}</a></p>{% endif %}
+{% endblock %}
