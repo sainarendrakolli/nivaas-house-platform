@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # Nivaas — build or buy your home
 
 Location-based platform for people building or buying a home in Hyderabad, plus the developers, interior studios, shops, land sellers, workers and organizations who serve them.
@@ -167,3 +168,7 @@ frontend/
 ```
 
 Not built yet: online payments (orders are cash on delivery), house designer (Phase 3), push/SMS notifications, more cities.
+=======
+# nivaas-house-platform
+Location-based platform for building or buying homes in Hyderabad
+>>>>>>> 6a692b49ae54bf36f70ad66dbada6ecd38feec19
