@@ -1,4 +1,3 @@
-
 #!/bin/sh
 # Production start (Render, Railway, Fly, any Docker host).
 # Local docker compose uses runserver instead.
